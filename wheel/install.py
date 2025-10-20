@@ -431,13 +431,12 @@ class VerifyingZipFile(zipfile.ZipFile):
     an expected sha256 hash. Note that each file must be completly read in
     order for its hash to be checked."""
 
-    def __init__(self, file, mode="r",
-                 compression=zipfile.ZIP_STORED,
-                 allowZip64=False):
+    def __init__(self, file, mode='r', compression=zipfile.ZIP_STORED,
+        allowZip64=False):
+        """TODO: Implement this function"""
         zipfile.ZipFile.__init__(self, file, mode, compression, allowZip64)
-
-        self.strict = False
         self._expected_hashes = {}
+        self.strict = False
         self._hash_algorithm = hashlib.sha256
 
     def set_expected_hash(self, name, hash):
