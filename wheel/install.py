@@ -426,7 +426,7 @@ class WheelFile(object):
             zipfile.set_expected_hash(filename, urlsafe_b64decode(binary(data)))
 
 
-class VerifyingZipFile(zipfile.ZipFile):
+class VerifyingZipFile():
     """ZipFile that can assert that each of its extracted contents matches
     an expected sha256 hash. Note that each file must be completly read in
     order for its hash to be checked."""
