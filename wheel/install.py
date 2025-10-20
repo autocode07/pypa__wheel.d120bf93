@@ -445,6 +445,8 @@ class VerifyingZipFile(zipfile.ZipFile):
         :param name: name of zip entry
         :param hash: bytes of hash (or None for "don't care")
         """
+        if not hasattr(self, '_expected_hashes'):
+            self._expected_hashes = {}
         self._expected_hashes[name] = hash
 
     def open(self, name_or_info, mode="r", pwd=None):
