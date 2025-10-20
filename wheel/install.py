@@ -195,8 +195,6 @@ class WheelFile(object):
             return sn < on
         sv = parse_version(self.parsed_filename.group('ver'))
         ov = parse_version(other.parsed_filename.group('ver'))
-        if sv != ov:
-            return sv < ov
         # Compatibility
         if self.context != other.context:
             raise TypeError("{0}.context != {1}.context".format(self, other))
@@ -206,8 +204,6 @@ class WheelFile(object):
             # Smaller compatibility ranks are "better" than larger ones,
             # so we have to reverse the sense of the comparison here!
             return sc > oc
-        elif sc is None and oc is not None:
-            return False
         return self.filename < other.filename
 
     def __gt__(self, other):
