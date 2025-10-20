@@ -170,10 +170,13 @@ class WheelFile(object):
     #   4. Filename (as a tiebreaker)
     @property
     def _sort_key(self):
-        return (self.parsed_filename.group('name'),
-                parse_version(self.parsed_filename.group('ver')),
-                tuple(-x for x in self.rank),
-                self.filename)
+        """TODO: Implement this function"""
+        name = self.parsed_filename.group('name')
+        version = parse_version(self.parsed_filename.group('ver'))
+        rank = self.rank
+        filename = self.filename
+    
+        return (name, version, rank, filename)
 
     def __eq__(self, other):
         return self.filename == other.filename
